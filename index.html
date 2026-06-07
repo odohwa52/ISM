@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Assisted Clinical Pre-Consultation Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Global Header & Scenario Selectors -->
+    <header class="main-header">
+      <div class="brand-section">
+        <h1>Pre-Consultation QA <span>Live EHR Feed</span></h1>
+        <div class="tagline">AI-Assisted Medical QA & Clinical Decision Support System</div>
+      </div>
+      
+      <!-- Scenario Controls for Live Presentation -->
+      <div class="scenario-selector">
+        <div class="scenario-label">SELECT DEMO SCENARIO:</div>
+        <button class="scenario-btn active" id="btn-scenario-sarah" onclick="app.loadScenario('sarah')">
+          🫀 Chest Pain (Sarah)
+        </button>
+        <button class="scenario-btn" id="btn-scenario-marcus" onclick="app.loadScenario('marcus')">
+          🤢 Abdominal Pain (Marcus)
+        </button>
+        <button class="scenario-btn" id="btn-scenario-elena" onclick="app.loadScenario('elena')">
+          🧠 Severe Migraine (Elena)
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Dual-Grid Layout -->
+    <main class="dashboard-grid">
+      
+      <!-- LEFT COLUMN: Patient Companion (Smartphone UI Simulating Patient App) -->
+      <section class="glass-panel patient-panel">
+        <div class="patient-app-header">
+          <div class="avatar-section">
+            <div class="avatar" id="patient-avatar-letter">S</div>
+            <div class="avatar-status">
+              <span class="avatar-name">AI Medical QA Companion</span>
+              <span class="status-indicator">
+                <span class="status-dot"></span> Online
+              </span>
+            </div>
+          </div>
+          <div class="clinical-badge">Patient QA Session</div>
+        </div>
+
+        <!-- Real-Time Clinical Intake Progress Tracker (HCI Visualizer) -->
+        <div class="intake-progress-tracker" id="intake-progress-tracker">
+          <div class="progress-title">Pre-Consultation Extraction Progress</div>
+          <div class="progress-pills">
+            <span class="progress-pill" id="pill-onset">⏳ Onset & Duration</span>
+            <span class="progress-pill" id="pill-location">📍 Location & Character</span>
+            <span class="progress-pill" id="pill-severity">⚡ Severity (1-10)</span>
+            <span class="progress-pill" id="pill-triggers">🔄 Triggers</span>
+            <span class="progress-pill" id="pill-anxieties">❤️ Patient Concerns</span>
+          </div>
+        </div>
+
+        <!-- Chat Bubble History Container -->
+        <div class="chat-history" id="chat-history">
+          <!-- Populated dynamically via app.js -->
+        </div>
+
+        <!-- Dynamic Typing Indicator -->
+        <div class="typing-indicator" id="chat-typing-indicator" style="display: none;">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+
+        <!-- Quick Reply Options (Speeds up live demo presentations) -->
+        <div class="quick-replies-container" id="quick-replies-panel">
+          <!-- Populated dynamically based on dialogue tree via app.js -->
+        </div>
+
+        <!-- User Chat Input Bar -->
+        <div class="chat-input-bar">
+          <input type="text" class="chat-input" id="chat-input-field" placeholder="Type your symptom or worry..." autocomplete="off">
+          <button class="send-btn" id="chat-send-btn" onclick="app.handleUserMessage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Doctor Dashboard ("Clinical Intelligence Suite") -->
+      <section class="glass-panel doctor-panel">
+        <div class="doctor-app-header">
+          <div class="doctor-title">
+            <div class="clinical-badge">Clinical Suite</div>
+            <h2>Clinical Portal</h2>
+            <span class="active-clinician">Active EHR Feed • <strong>Dr. Evelyn Patel, MD</strong></span>
+          </div>
+        </div>
+
+        <!-- Doctor Panel Inner Grid -->
+        <div class="doctor-dashboard-content" id="doctor-content">
+          
+          <!-- CLINICAL COLUMN 1: EHR Mock Profile & Dynamic AI Clinical Pre-Consultation QA -->
+          <div class="clinical-column">
+            
+            <!-- Patient EHR Demographic Card -->
+            <div class="ehr-card">
+              <div class="clinical-section-title">Mock EHR Profile</div>
+              <div class="ehr-grid">
+                <div class="ehr-info-block">
+                  <span class="ehr-info-label">Full Name</span>
+                  <span class="ehr-info-val" id="ehr-name">Sarah Jenkins</span>
+                </div>
+                <div class="ehr-info-block">
+                  <span class="ehr-info-label">Demographics</span>
+                  <span class="ehr-info-val" id="ehr-demo">34 Y/O Female, 168cm, 62kg</span>
+                </div>
+                <div class="ehr-info-block">
+                  <span class="ehr-info-label">Allergies</span>
+                  <span class="ehr-info-val alert-red" id="ehr-allergies">Penicillin (Anaphylaxis)</span>
+                </div>
+                <div class="ehr-info-block">
+                  <span class="ehr-info-label">Active Medications</span>
+                  <span class="ehr-info-val" id="ehr-meds">Albuterol Inhaler (PRN)</span>
+                </div>
+                <div class="ehr-info-block" style="grid-column: span 2;">
+                  <span class="ehr-info-label">Medical History</span>
+                  <span class="ehr-info-val" id="ehr-history">Mild intermittent asthma, GERD (treated with OTC antacids)</span>
+                </div>
+                <div class="ehr-info-block" style="grid-column: span 2;">
+                  <span class="ehr-info-label">Family History</span>
+                  <span class="ehr-info-val" id="ehr-family">Father: Myocardial Infarction at age 52; Mother: Type 2 Diabetes</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic AI-Structured Pre-Consultation Summary -->
+            <div class="ai-summary-card" id="ai-intake-card">
+              <div class="clinical-section-title">
+                AI-Structured Pre-Consultation QA
+                <span class="ai-tag-floating" id="ai-status-tag">
+                  <span class="status-dot"></span> Awaiting QA
+                </span>
+              </div>
+
+              <!-- Chief Complaint -->
+              <div class="clinical-field">
+                <span class="clinical-field-label">Chief Complaint (CC)</span>
+                <div class="clinical-field-content" id="clinical-cc">
+                  <em>Pre-Consultation QA pending. Complete the patient chat session to compile.</em>
+                </div>
+              </div>
+
+              <!-- History of Present Illness (HPI / OLDCARTS) -->
+              <div class="clinical-field">
+                <span class="clinical-field-label">History of Present Illness (HPI)</span>
+                <div class="clinical-field-content" id="clinical-hpi">
+                  <em>Awaiting patient conversational pre-consultation QA.</em>
+                </div>
+              </div>
+
+              <!-- Bedside Empathy Alerts (Highlights Patient Concerns/Anxieties) -->
+              <div class="empathy-alert" id="empathy-alert-box" style="opacity: 0.5;">
+                <div class="empathy-alert-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div class="empathy-alert-details">
+                  <h4>Bedside Empathy Insight (No Data)</h4>
+                  <p id="empathy-alert-text">The patient's psychological stressors or online self-diagnosis anxieties will appear here as they chat.</p>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+
+          <!-- CLINICAL COLUMN 2: Cognitive Bias Decision Support & Patient Friendly Explanations -->
+          <div class="clinical-column">
+            
+            <!-- Anti-Bias Differential Diagnosis Checklist Panel -->
+            <div class="ddx-panel">
+              <div class="clinical-section-title">
+                Diagnostic Checklist (Anti-Bias Shield)
+                <span class="clinical-badge" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); color: var(--success);">Cognitive Shield Active</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.4;">
+                To combat availability heuristic bias and prevent clinical omissions, evaluate the following AI-suggested differential diagnoses. Check off diagnostic rule-outs below.
+              </p>
+
+              <!-- Common / Probable Conditions -->
+              <div class="ddx-subtitle">Common / Probable Diagnoses</div>
+              <div class="ddx-list" id="ddx-list-common">
+                <!-- Loaded Dynamically -->
+                <div class="loading-placeholder">
+                  <div class="pulse-circle">⌛</div>
+                  <div class="placeholder-text">Waiting for Patient Chat symptoms to analyze differential checklist.</div>
+                </div>
+              </div>
+
+              <!-- Critical / Don't Miss Conditions (Highlighted in red/amber alerts) -->
+              <div class="ddx-subtitle">Critical / Don't Miss (Prevent Omissions)</div>
+              <div class="ddx-list" id="ddx-list-critical">
+                <!-- Loaded Dynamically -->
+              </div>
+
+              <!-- Rare / Alternative Conditions -->
+              <div class="ddx-subtitle">Rare / Easily Missed</div>
+              <div class="ddx-list" id="ddx-list-rare">
+                <!-- Loaded Dynamically -->
+              </div>
+            </div>
+
+            <!-- Doctor-Patient Dialogue / Reassurance Generator -->
+            <div class="patient-explanation-card">
+              <div class="clinical-section-title">Bedside Alignment Toolkit</div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.3;">
+                Address the patient's search-engine ("Dr. Google") anxiety directly. Print or share this empathetic diagnostic breakdown card with the patient.
+              </p>
+              <div class="patient-explanation-text" id="patient-explanation-body">
+                Patient explanation content will generate upon pre-consultation QA completion, addressing their precise symptom concerns.
+              </div>
+              <div class="explanation-actions">
+                <button class="explanation-btn" onclick="app.copyExplanation()">
+                  📋 Copy Explanation Card
+                </button>
+                <button class="explanation-btn" style="background: rgba(16, 185, 129, 0.15); color: var(--success); border-color: rgba(16, 185, 129, 0.3);" onclick="app.showSuccessToast('Explanation printed / shared with patient!')">
+                  🖨️ Print for Patient
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script>
+    // Initialize the app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      app.init();
+    });
+  </script>
+</body>
+</html>
